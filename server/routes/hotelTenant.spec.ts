@@ -247,6 +247,31 @@ describe("getHotelDisplayOffersForManagement", () => {
 });
 
 describe("resolveRequestHotelTenant", () => {
+  it.each(["preview", "production"])("uses the configured Vercel tenant in %s deployments", async (vercelEnvironment) => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("VERCEL_ENV", vercelEnvironment);
+    vi.stubEnv("VITE_SUPABASE_URL", "https://example.supabase.co");
+    vi.stubEnv("VITE_SUPABASE_ANON_KEY", "anon-key");
+    vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "service-role-key");
+    vi.stubEnv("VERCEL_PREVIEW_TENANT_ORGANIZATION_ID", organizationId);
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify([{
+      organization_id: organizationId,
+      display_name: "MisuriStay",
+      logo_url: null,
+      primary_color: "#123456",
+      accent_color: "#abcdef",
+      created_at: "2025-01-01T00:00:00.000Z",
+    }]), { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(resolveRequestHotelTenant({ hostname: "project.vercel.app", headers: {} } as unknown as Parameters<typeof resolveRequestHotelTenant>[0]))
+      .resolves.toMatchObject({ organizationId, domain: "project.vercel.app", name: "MisuriStay" });
+    expect(fetchMock).toHaveBeenCalledWith(
+      `https://example.supabase.co/rest/v1/hotel_tenant_settings?organization_id=eq.${organizationId}&is_active=eq.true&select=organization_id,display_name,logo_url,primary_color,accent_color,contact_phone,contact_email,contact_address,privacy_contact_email,privacy_contact_address,staff_contact_phone,staff_contact_email,staff_contact_address,books_organizations(hotel_classification),created_at&limit=1`,
+      expect.any(Object),
+    );
+  });
+
   it("uses the configured hotel only outside production", async () => {
     vi.stubEnv("NODE_ENV", "development");
     vi.stubEnv("VITE_SUPABASE_URL", "https://example.supabase.co");
