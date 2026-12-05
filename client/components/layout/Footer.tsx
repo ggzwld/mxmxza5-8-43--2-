@@ -266,17 +266,17 @@ const Footer = () => {
           <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
             <div className="flex items-center space-x-6 text-sm text-gray-300">
               {tenant?.hotelClassification && (
-                <div className="flex items-start space-x-2 md:items-center">
-                  <Award className="h-6 w-6 shrink-0 text-sheraton-gold md:h-4 md:w-4" />
+                <div className="flex items-start space-x-2 lg:items-center">
+                  <Award className="h-6 w-6 shrink-0 text-sheraton-gold lg:h-4 lg:w-4" />
                   <span>{tenant.hotelClassification}-Star Luxury</span>
                 </div>
               )}
-              <div className="flex items-start space-x-2 md:items-center">
-                <Shield className="h-6 w-6 shrink-0 text-sheraton-gold md:h-4 md:w-4" />
-                <span>Secure<br className="md:hidden" />{" "}<span className="whitespace-nowrap">&amp; Private</span></span>
+              <div className="flex items-start space-x-2 lg:items-center">
+                <Shield className="h-6 w-6 shrink-0 text-sheraton-gold lg:h-4 lg:w-4" />
+                <span>Secure<br className="lg:hidden" />{" "}<span className="whitespace-nowrap">&amp; Private</span></span>
               </div>
-              <div className="flex items-start space-x-2 md:items-center">
-                <Heart className="h-6 w-6 shrink-0 text-sheraton-gold md:h-4 md:w-4" />
+              <div className="flex items-start space-x-2 lg:items-center">
+                <Heart className="h-6 w-6 shrink-0 text-sheraton-gold lg:h-4 lg:w-4" />
                 <span>Guest-Centered</span>
               </div>
             </div>
