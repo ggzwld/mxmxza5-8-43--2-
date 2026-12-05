@@ -267,16 +267,16 @@ const Footer = () => {
             <div className="flex items-center space-x-6 text-sm text-gray-300">
               {tenant?.hotelClassification && (
                 <div className="flex items-center space-x-2">
-                  <Award className="h-4 w-4 text-sheraton-gold" />
+                  <Award className="h-8 w-8 shrink-0 text-sheraton-gold md:h-4 md:w-4" />
                   <span>{tenant.hotelClassification}-Star Luxury</span>
                 </div>
               )}
               <div className="flex items-center space-x-2">
-                <Shield className="h-4 w-4 text-sheraton-gold" />
+                <Shield className="h-8 w-8 shrink-0 text-sheraton-gold md:h-4 md:w-4" />
                 <span>Secure & Private</span>
               </div>
               <div className="flex items-center space-x-2">
-                <Heart className="h-4 w-4 text-sheraton-gold" />
+                <Heart className="h-8 w-8 shrink-0 text-sheraton-gold md:h-4 md:w-4" />
                 <span>Guest-Centered</span>
               </div>
             </div>
