@@ -264,7 +264,7 @@ const Footer = () => {
         {/* Bottom Section */}
         <div className="border-t border-white/10 mt-12 pt-8">
           <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
-            <div className="flex items-center space-x-6 text-sm text-gray-300">
+            <div className="flex w-full items-center justify-center space-x-6 border-b border-white/15 pb-4 text-sm text-gray-300 md:w-auto md:justify-start md:border-b-0 md:border-r md:pb-0 md:pr-6 lg:border-r-0 lg:pr-0">
               {tenant?.hotelClassification && (
                 <div className="flex items-start space-x-2 lg:items-center">
                   <Award className="h-6 w-6 shrink-0 text-sheraton-gold lg:h-4 lg:w-4" />
