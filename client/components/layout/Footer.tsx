@@ -263,7 +263,7 @@ const Footer = () => {
 
         {/* Bottom Section */}
         <div className="border-t border-white/10 mt-12 pt-8">
-          <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
+          <div className="grid gap-y-4 md:grid-cols-[1fr_auto] md:items-center">
             <div className="flex w-full items-center justify-center space-x-6 border-b border-white/15 pb-4 text-sm text-gray-300 md:w-auto md:justify-start md:border-b-0 md:border-r md:pb-0 md:pr-6 lg:border-r-0 lg:pr-0">
               {tenant?.hotelClassification && (
                 <div className="flex items-start space-x-2 lg:items-center">
@@ -281,7 +281,16 @@ const Footer = () => {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-gray-300 lg:flex-nowrap">
+            <div className="text-center text-xs text-gray-400 md:col-span-2 md:row-start-2 md:mt-2">
+              <p>
+                Making every guest feel special through technology, hospitality,
+                and personalized experiences.
+                <br />
+                Your journey to extraordinary begins here.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-gray-300 md:col-start-2 md:row-start-1 lg:flex-nowrap">
               <LegalLink
                 to="/privacy"
                 className="hover:text-sheraton-gold transition-colors"
@@ -306,14 +315,6 @@ const Footer = () => {
             </div>
           </div>
 
-          <div className="mt-6 text-center text-xs text-gray-400">
-            <p>
-              Making every guest feel special through technology, hospitality,
-              and personalized experiences.
-              <br />
-              Your journey to extraordinary begins here.
-            </p>
-          </div>
         </div>
       </div>
 
