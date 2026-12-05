@@ -281,7 +281,7 @@ const Footer = () => {
               </div>
             </div>
 
-            <div className="text-center text-xs text-gray-400 md:col-span-2 md:row-start-2 md:mt-2">
+            <div className="py-2 text-center text-xs text-gray-400 md:col-span-2 md:row-start-2 md:mt-2 md:py-0">
               <p>
                 Making every guest feel special through technology, hospitality,
                 and personalized experiences.
