@@ -281,7 +281,7 @@ const Footer = () => {
               </div>
             </div>
 
-            <div className="flex items-center space-x-6 text-sm text-gray-300">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-gray-300 lg:flex-nowrap">
               <LegalLink
                 to="/privacy"
                 className="hover:text-sheraton-gold transition-colors"
@@ -300,7 +300,7 @@ const Footer = () => {
               >
                 Refund Policy
               </LegalLink>
-              <span>
+              <span className="basis-full text-center lg:basis-auto">
                 © {currentYear} {tenant?.name || "Hotel"}. All rights reserved.
               </span>
             </div>
