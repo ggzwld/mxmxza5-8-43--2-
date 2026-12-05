@@ -192,23 +192,32 @@ const ServicesFooter = ({ audience }: { audience: "manager" | "worker" }) => {
 
         {/* Bottom Section */}
         <div className="border-t border-white/10 mt-12 pt-8">
-          <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
-            <div className="flex items-center space-x-6 text-sm text-gray-300">
-              <div className="flex items-center space-x-2">
-                <Award className="h-4 w-4 text-sheraton-gold" />
+          <div className="grid gap-y-4 md:grid-cols-[1fr_auto] md:items-center">
+            <div className="flex w-full items-center justify-center space-x-6 border-b border-white/15 pb-4 text-sm text-gray-300 md:w-auto md:justify-start md:border-b-0 md:border-r md:pb-0 md:pr-6 lg:border-r-0 lg:pr-0">
+              <div className="flex items-start space-x-2 lg:items-center">
+                <Award className="h-6 w-6 shrink-0 text-sheraton-gold lg:h-4 lg:w-4" />
                 <span>Enterprise Grade</span>
               </div>
-              <div className="flex items-center space-x-2">
-                <Shield className="h-4 w-4 text-sheraton-gold" />
-                <span>Secure & Reliable</span>
+              <div className="flex items-start space-x-2 lg:items-center">
+                <Shield className="h-6 w-6 shrink-0 text-sheraton-gold lg:h-4 lg:w-4" />
+                <span>Secure<br className="lg:hidden" />{" "}<span className="whitespace-nowrap">&amp; Reliable</span></span>
               </div>
-              <div className="flex items-center space-x-2">
-                <Zap className="h-4 w-4 text-sheraton-gold" />
+              <div className="flex items-start space-x-2 lg:items-center">
+                <Zap className="h-6 w-6 shrink-0 text-sheraton-gold lg:h-4 lg:w-4" />
                 <span>Rapid Support</span>
               </div>
             </div>
 
-            <div className="flex items-center space-x-6 text-sm text-gray-300">
+            <div className="text-center text-xs text-gray-400 py-2 md:col-span-2 md:row-start-2 md:mt-2 md:py-0">
+              <p>
+                Streamlining property management through intelligent task coordination,
+                real-time analytics, and superior service delivery.
+                <br />
+                Your operational excellence starts here.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-gray-300 md:col-start-2 md:row-start-1 lg:flex-nowrap">
               <LegalLink
                 to={audience === "manager" ? "/privacy/manager" : "/privacy/staff"}
                 className="hover:text-sheraton-gold transition-colors"
@@ -221,20 +230,12 @@ const ServicesFooter = ({ audience }: { audience: "manager" | "worker" }) => {
               >
                 Terms of Service
               </LegalLink>
-              <span>
+              <span className="basis-full text-center lg:basis-auto">
                 © {currentYear} {tenant?.name || "Hotel"}. All rights reserved.
               </span>
             </div>
           </div>
 
-          <div className="mt-6 text-center text-xs text-gray-400">
-            <p>
-              Streamlining property management through intelligent task coordination, 
-              real-time analytics, and superior service delivery.
-              <br />
-              Your operational excellence starts here.
-            </p>
-          </div>
         </div>
       </div>
 
