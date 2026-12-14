@@ -237,16 +237,9 @@ Continue or expand only if:
 
 The current root route is role-aware and guest-oriented for guests, while staff/managers receive a service-management experience. That architecture supports distinct audiences, but the proposed consultancy has its own B2B sales need.
 
-A future business-facing page should make clear:
+A dedicated `/consultancy` route now provides the business-facing path while preserving the role-aware guest and staff home at `/`. It explains the initial service scope, the distinction between consultancy and platform capabilities, the implementation sequence, evidence-based measures, and a discovery enquiry form. The form stores validated enquiries in a private server-side table; it does not currently send an acknowledgement or notification, so an operating process for reviewing and responding to new enquiries still needs to be established before launch.
 
-- who the consultancy serves;
-- which operational problems it currently addresses;
-- what is software versus professional service;
-- what the implementation process looks like;
-- what evidence or case studies support the claims;
-- how the owner can book a discovery session.
-
-Keep the guest experience guest-focused. A guest should not have to interpret consultancy positioning to book a room or order from a menu. Likewise, managers and owners should not be asked to infer a paid consultancy offer from generic “service management platform” copy.
+Keep the guest experience guest-focused. A guest should not have to interpret consultancy positioning to book a room or order from a menu. The guest footer provides a secondary route to the consultancy page, while the consultancy page remains a distinct B2B experience.
 
 The brand architecture should answer whether ZenaHotel is:
 

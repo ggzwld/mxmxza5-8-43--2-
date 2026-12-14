@@ -27,6 +27,7 @@ import {
 } from "./routes/hotelBookings.js";
 import { createMenuOrder } from "./routes/menuOrders.js";
 import { submitHotelNewsletter } from "./routes/hotelNewsletter.js";
+import { submitConsultancyInquiry } from "./routes/consultancyInquiries.js";
 import {
   cancelHotelSpaPayment,
   createHotelSpaBooking,
@@ -105,6 +106,7 @@ export function createServer() {
   app.get("/api/hotel-booking-data", getPublicHotelBookingData);
   app.get("/api/hotel-offers", getPublicHotelOffers);
   app.post("/api/hotel-newsletter", submitHotelNewsletter);
+  app.post("/api/consultancy-inquiries", submitConsultancyInquiry);
   app.get("/api/hotel-spa/services", getHotelSpaServices);
   app.get("/api/hotel-spa/availability", getHotelSpaAvailability);
   app.get("/api/hotel-spa/manage", getHotelSpaServicesForManagement);

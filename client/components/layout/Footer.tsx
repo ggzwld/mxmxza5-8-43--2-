@@ -183,6 +183,12 @@ const Footer = () => {
               >
                 Travel Experiences
               </Link>
+              <Link
+                to="/consultancy"
+                className="text-sm text-gray-300 hover:text-sheraton-gold transition-colors"
+              >
+                Hotel operations consultancy
+              </Link>
             </nav>
           </div>
 
