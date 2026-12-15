@@ -161,7 +161,7 @@ const ConsultancyLandingPage = () => {
             <div className="max-w-2xl">
               <p className="mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#e8b76b]"><span className="h-px w-9 bg-[#e8b76b]" />For hotel owners and operators</p>
               <h1 className="font-serif text-[clamp(3rem,6.2vw,5.4rem)] leading-[0.98] tracking-[-0.045em]">Hospitality <span className="text-[#e8b76b]">Consulting</span></h1>
-              <p className="mt-6 max-w-xl text-xl leading-8 text-white/90 sm:text-2xl">Modern strategies designed to upgrade your operations, workflows, and guest experience - for a better hotel.</p>
+              <p className="mt-6 max-w-xl text-xl leading-8 text-white/90 sm:text-2xl">Improve your hotel’s performance through smoother workflows, stronger operations, and better guest experiences.</p>
               <p className="mt-5 max-w-xl text-base leading-7 text-white/70 sm:text-lg">We work across the moments guests experience directly—like booking, dining, and events—and the team workflows and records that support them. We help hotel leaders identify what to improve, shape a practical operating approach, and put the right workflows into use.</p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a href="#discovery" className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#e8b76b] px-7 text-sm font-semibold text-[#18352f] transition-colors hover:bg-[#f0c985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#18352f]">Request a discovery conversation <ArrowRight className="h-4 w-4" /></a>
