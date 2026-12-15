@@ -28,22 +28,22 @@ const serviceAreas = [
   {
     icon: Workflow,
     number: "01",
-    title: "Team workflows",
-    description: "Bring tasks, service issues, checklists, and evidence into a clearer process with named owners and agreed follow-through.",
+    title: "Day-to-day operations",
+    description: "Clarify how tasks, service issues, checklists, evidence, and handoffs move through the team, with clearer ownership and follow-through.",
     note: "Built around selected task and issue workflows",
   },
   {
     icon: BookOpenCheck,
     number: "02",
-    title: "Financial records",
-    description: "Organize invoices, expenses, contacts, and related records in a shared digital workspace your team can review.",
-    note: "Record organization—not accounting or tax advice",
+    title: "Financial administration",
+    description: "Improve how invoices, expenses, contacts, and related records are organized and reviewed as part of the hotel's operating routines.",
+    note: "Record workflows—not accounting or tax advice",
   },
   {
     icon: MenuSquare,
     number: "03",
-    title: "Guest-service journeys",
-    description: "Assess whether digital menu, direct booking, or event flows fit the way your property serves its guests today.",
+    title: "Guest experience",
+    description: "Review how booking, dining, event, and other service touchpoints work for guests—and how your team supports them behind the scenes.",
     note: "Scope depends on workflow and readiness review",
   },
 ];
@@ -94,9 +94,9 @@ const ConsultancyLandingPage = () => {
     const previousTitle = document.title;
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     const previousDescription = description?.content;
-    document.title = "Hotel Operations Consultancy | Special Hospitality Solutions";
+    document.title = "Hospitality Consulting | Improving Hotel Performance | Special Hospitality Solutions";
     if (description) {
-      description.content = "Practical hotel operations consultancy with digital solutions for selected team, financial-record, and guest-service workflows.";
+      description.content = "Hospitality consulting to improve hotel performance—from guest experience to day-to-day operations—through operational strategy and workflow optimization.";
     }
     return () => {
       document.title = previousTitle;
@@ -159,17 +159,18 @@ const ConsultancyLandingPage = () => {
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_8%_16%,rgba(190,143,83,0.20),transparent_40%),linear-gradient(120deg,#18352f_0%,#20473e_58%,#18352f_100%)]" />
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.04fr_.96fr] lg:gap-16 lg:py-24">
             <div className="max-w-2xl">
-              <p className="mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#e8b76b]"><span className="h-px w-9 bg-[#e8b76b]" />Hotel operations consultancy</p>
-              <h1 className="font-serif text-[clamp(2.8rem,6.2vw,5.4rem)] leading-[0.98] tracking-[-0.045em]">Better-run hotels begin with <span className="text-[#e8b76b]">clearer ways of working.</span></h1>
-              <p className="mt-7 max-w-xl text-lg leading-8 text-white/75 sm:text-xl">We help hotel teams improve selected guest-service, team, and financial-record workflows—with practical consulting, thoughtful setup, and digital solutions shaped around the work.</p>
+              <p className="mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#e8b76b]"><span className="h-px w-9 bg-[#e8b76b]" />For hotel owners and operators</p>
+              <h1 className="font-serif text-[clamp(3rem,6.2vw,5.4rem)] leading-[0.98] tracking-[-0.045em]">Hospitality <span className="text-[#e8b76b]">Consulting</span></h1>
+              <p className="mt-6 max-w-xl text-xl leading-8 text-white/90 sm:text-2xl">Improving hotel performance—from guest experience to day-to-day operations—through operational strategy and workflow optimization.</p>
+              <p className="mt-5 max-w-xl text-base leading-7 text-white/70 sm:text-lg">We work across the moments guests experience directly—like booking, dining, and events—and the team workflows and records that support them. We help hotel leaders identify what to improve, shape a practical operating approach, and put the right workflows into use.</p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a href="#discovery" className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#e8b76b] px-7 text-sm font-semibold text-[#18352f] transition-colors hover:bg-[#f0c985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#18352f]">Request a discovery conversation <ArrowRight className="h-4 w-4" /></a>
                 <a href="#approach" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-white/20 px-7 text-sm font-medium text-white transition-colors hover:bg-white/10">Explore our approach <ArrowDown className="h-4 w-4" /></a>
               </div>
               <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/15 pt-6 text-xs uppercase tracking-[0.12em] text-white/55">
-                <span className="flex items-center gap-2"><Check className="h-4 w-4 text-[#e8b76b]" />A defined scope</span>
-                <span className="flex items-center gap-2"><Check className="h-4 w-4 text-[#e8b76b]" />Human-led implementation</span>
-                <span className="flex items-center gap-2"><Check className="h-4 w-4 text-[#e8b76b]" />Evidence before promises</span>
+                <span className="flex items-center gap-2"><Check className="h-4 w-4 text-[#e8b76b]" />Guest experience and operations</span>
+                <span className="flex items-center gap-2"><Check className="h-4 w-4 text-[#e8b76b]" />Strategy shaped around your hotel</span>
+                <span className="flex items-center gap-2"><Check className="h-4 w-4 text-[#e8b76b]" />Practical workflows and follow-through</span>
               </div>
             </div>
 
@@ -178,8 +179,8 @@ const ConsultancyLandingPage = () => {
               <div className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-white/5 p-2 shadow-2xl shadow-black/25">
                 <img src="/images/hospitality-operations.jpg" alt="A thoughtfully designed hotel reception, representing the guest and team experience behind hotel operations." className="h-[390px] w-full rounded-[1.5rem] object-cover object-center sm:h-[500px]" fetchPriority="high" />
                 <div className="absolute inset-x-2 bottom-2 rounded-b-[1.5rem] bg-gradient-to-t from-[#102820]/95 via-[#102820]/65 to-transparent px-6 pb-6 pt-24 sm:px-8 sm:pb-8">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#e8b76b]">A practical partnership</p>
-                  <p className="mt-2 max-w-sm font-serif text-2xl leading-tight text-white sm:text-3xl">Good service depends on the work behind it.</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#e8b76b]">Hospitality, experienced end to end</p>
+                  <p className="mt-2 max-w-sm font-serif text-2xl leading-tight text-white sm:text-3xl">Guest experience and hotel operations work together.</p>
                 </div>
               </div>
               <div className="absolute -bottom-7 left-4 right-4 rounded-2xl border border-[#18352f]/10 bg-[#fbfaf6] p-4 text-[#18352f] shadow-xl sm:-bottom-9 sm:left-10 sm:right-10 sm:p-5">
@@ -198,16 +199,16 @@ const ConsultancyLandingPage = () => {
         <section id="approach" className="scroll-mt-24 px-5 pb-20 pt-28 sm:px-8 sm:pb-28 sm:pt-36">
           <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a86c2c]">Consultancy first. Technology in service of the work.</p>
-              <h2 className="mt-5 max-w-lg font-serif text-4xl leading-[1.08] tracking-[-0.035em] sm:text-5xl">Not another tool to figure out alone.</h2>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a86c2c]">Operational strategy, grounded in hospitality</p>
+              <h2 className="mt-5 max-w-lg font-serif text-4xl leading-[1.08] tracking-[-0.035em] sm:text-5xl">Connect the guest experience to the work behind it.</h2>
             </div>
             <div className="max-w-2xl">
-              <p className="text-lg leading-8 text-[#18352f]/75">We start with how your hotel actually operates—not a software demo or a promise that one platform can run everything. Together, we identify a process worth improving, make the responsibilities clear, and decide whether digital tools can make the work easier to coordinate and review.</p>
-              <p className="mt-5 text-base leading-7 text-[#18352f]/65">Our role is to assess, configure, train, and review the agreed scope. Your hotel keeps its operating decisions and professional responsibilities unless something different is explicitly agreed.</p>
+              <p className="text-lg leading-8 text-[#18352f]/75">Hotel performance is shaped by both what guests experience and how the property operates every day. We look at the full picture: guest journeys such as booking, dining, and events, alongside the team workflows, service follow-through, and records that help deliver them.</p>
+              <p className="mt-5 text-base leading-7 text-[#18352f]/65">Together, we identify an opportunity, develop an operational approach, and optimize selected workflows using the platform capabilities that fit. Your hotel retains its operating decisions and professional responsibilities unless something different is explicitly agreed.</p>
               <div className="mt-8 grid gap-4 border-t border-[#18352f]/15 pt-7 sm:grid-cols-3">
-                <div><p className="font-serif text-2xl">People</p><p className="mt-2 text-sm leading-6 text-[#18352f]/60">The team and handoffs at the heart of each process.</p></div>
-                <div><p className="font-serif text-2xl">Practice</p><p className="mt-2 text-sm leading-6 text-[#18352f]/60">A clear, agreed way to handle the work.</p></div>
-                <div><p className="font-serif text-2xl">Digital</p><p className="mt-2 text-sm leading-6 text-[#18352f]/60">Tools chosen to support—not dictate—the process.</p></div>
+                <div><p className="font-serif text-2xl">Guest experience</p><p className="mt-2 text-sm leading-6 text-[#18352f]/60">Booking, dining, events, and service touchpoints.</p></div>
+                <div><p className="font-serif text-2xl">Operations</p><p className="mt-2 text-sm leading-6 text-[#18352f]/60">The team workflows and records behind delivery.</p></div>
+                <div><p className="font-serif text-2xl">Performance</p><p className="mt-2 text-sm leading-6 text-[#18352f]/60">A joined-up view of what the hotel wants to improve.</p></div>
               </div>
             </div>
           </div>
@@ -218,9 +219,9 @@ const ConsultancyLandingPage = () => {
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div className="max-w-2xl">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a86c2c]">Where we can begin</p>
-                <h2 className="mt-4 font-serif text-4xl leading-tight tracking-[-0.035em] sm:text-5xl">Focused support for the work that matters.</h2>
+                <h2 className="mt-4 font-serif text-4xl leading-tight tracking-[-0.035em] sm:text-5xl">From guest touchpoints to the work behind them.</h2>
               </div>
-              <p className="max-w-md text-sm leading-6 text-[#18352f]/65">We agree the scope after discovery. Not every module suits every property, and we only include workflows that are verified for the intended use.</p>
+              <p className="max-w-md text-sm leading-6 text-[#18352f]/65">We agree the scope after discovery. Depending on your priorities, we can explore guest-service journeys, team coordination, or financial record workflows—and how they fit together at your property.</p>
             </div>
             <div className="mt-12 grid gap-5 md:grid-cols-3">
               {serviceAreas.map(({ icon: Icon, number, title, description, note }) => (
@@ -232,16 +233,16 @@ const ConsultancyLandingPage = () => {
                 </article>
               ))}
             </div>
-            <p className="mt-6 flex items-start gap-2 text-xs leading-5 text-[#18352f]/55"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#a86c2c]" />We do not present sample dashboards as live results or claim to replace a property-management system, accounting professional, tax adviser, or hotel operator.</p>
+            <p className="mt-6 flex items-start gap-2 text-xs leading-5 text-[#18352f]/55"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#a86c2c]" />We scope each engagement to verified workflows. This offer does not claim to replace a property-management system, accounting professional, tax adviser, or hotel operator.</p>
           </div>
         </section>
 
         <section id="process" className="scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
           <div className="mx-auto max-w-7xl">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a86c2c]">A clear path from idea to adoption</p>
-              <h2 className="mt-4 font-serif text-4xl leading-tight tracking-[-0.035em] sm:text-5xl">Start small. Make the change usable.</h2>
-              <p className="mt-5 text-base leading-7 text-[#18352f]/65">A defined first engagement gives both sides a practical way to test the fit before expanding the scope.</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a86c2c]">From operational strategy to everyday practice</p>
+              <h2 className="mt-4 font-serif text-4xl leading-tight tracking-[-0.035em] sm:text-5xl">A clear path to better hotel performance.</h2>
+              <p className="mt-5 text-base leading-7 text-[#18352f]/65">We begin with a focused opportunity, then shape the strategy, workflows, and support around what your hotel wants to improve.</p>
             </div>
             <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {deliverySteps.map((step) => <article key={step.number} className="border-t border-[#18352f]/20 pt-5"><p className="text-xs font-semibold tracking-[0.18em] text-[#a86c2c]">STEP {step.number}</p><h3 className="mt-5 font-serif text-2xl">{step.title}</h3><p className="mt-3 text-sm leading-7 text-[#18352f]/65">{step.description}</p></article>)}
@@ -249,8 +250,8 @@ const ConsultancyLandingPage = () => {
             <div className="mt-14 grid overflow-hidden rounded-3xl bg-[#18352f] text-white lg:grid-cols-[.86fr_1.14fr]">
               <div className="p-7 sm:p-10 lg:p-12">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#e8b76b]">Measured with care</p>
-                <h3 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl">Useful evidence, not vanity metrics.</h3>
-                <p className="mt-5 text-sm leading-7 text-white/65">Before setup, we agree a baseline and one or two measures that can be verified from the records available. An observed change is not automatically proof of cause.</p>
+                <h3 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl">Make progress visible in the work.</h3>
+                <p className="mt-5 text-sm leading-7 text-white/65">Before implementation, we agree how progress will be reviewed and which available records can support that review. Measures are chosen with your hotel and should reflect the guest experience or operational outcome you want to improve.</p>
               </div>
               <div className="grid gap-px bg-white/10 sm:grid-cols-2">
                 {measures.map((measure) => <div key={measure} className="flex items-start gap-3 bg-[#18352f] p-6 sm:p-8"><ClipboardCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#e8b76b]" /><p className="text-sm leading-6 text-white/80">{measure}</p></div>)}
@@ -262,18 +263,18 @@ const ConsultancyLandingPage = () => {
         <section className="bg-[#dfd9c9] px-5 py-20 sm:px-8 sm:py-24">
           <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[.9fr_1.1fr]">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a86c2c]">The first step is a conversation</p>
-              <h2 className="mt-4 max-w-xl font-serif text-4xl leading-tight tracking-[-0.035em] sm:text-5xl">Bring us one operational challenge.</h2>
-              <p className="mt-5 max-w-lg text-base leading-7 text-[#18352f]/70">Tell us what feels harder than it should. We’ll use the first conversation to understand the context, explore fit, and identify a sensible next step—without assuming a full transformation is the answer.</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a86c2c]">Start a hospitality consulting conversation</p>
+              <h2 className="mt-4 max-w-xl font-serif text-4xl leading-tight tracking-[-0.035em] sm:text-5xl">Where would you like your hotel to perform better?</h2>
+              <p className="mt-5 max-w-lg text-base leading-7 text-[#18352f]/70">Tell us about a guest experience or day-to-day operating challenge. We’ll explore the context, the outcome you want, and how operational strategy and workflow optimization could help.</p>
               <div className="mt-8 space-y-4 text-sm text-[#18352f]/75">
-                <p className="flex items-start gap-3"><Compass className="mt-0.5 h-5 w-5 shrink-0 text-[#a86c2c]" />A specific process to explore</p>
-                <p className="flex items-start gap-3"><Layers3 className="mt-0.5 h-5 w-5 shrink-0 text-[#a86c2c]" />A realistic view of platform fit</p>
-                <p className="flex items-start gap-3"><MessageSquareText className="mt-0.5 h-5 w-5 shrink-0 text-[#a86c2c]" />A clear next step, if there is a fit</p>
+                <p className="flex items-start gap-3"><Compass className="mt-0.5 h-5 w-5 shrink-0 text-[#a86c2c]" />An opportunity across guest experience or hotel operations</p>
+                <p className="flex items-start gap-3"><Layers3 className="mt-0.5 h-5 w-5 shrink-0 text-[#a86c2c]" />An operational strategy shaped around your property</p>
+                <p className="flex items-start gap-3"><MessageSquareText className="mt-0.5 h-5 w-5 shrink-0 text-[#a86c2c]" />Workflow improvements with clear ownership</p>
               </div>
             </div>
             <div id="discovery" className="scroll-mt-28 rounded-3xl bg-[#fbfaf6] p-6 shadow-xl shadow-[#18352f]/10 sm:p-9">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#a86c2c]">Discovery enquiry</p>
-              <h3 className="mt-3 font-serif text-3xl">Let’s start with your hotel.</h3>
+              <h3 className="mt-3 font-serif text-3xl">Let’s talk about your hotel’s performance.</h3>
               {status === "success" ? (
                 <div role="status" className="mt-7 rounded-2xl border border-[#315e4e]/20 bg-[#315e4e]/8 p-6">
                   <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#315e4e] text-white"><Check className="h-5 w-5" /></div>
@@ -307,7 +308,7 @@ const ConsultancyLandingPage = () => {
             <div className="mt-10 divide-y divide-[#18352f]/15 border-y border-[#18352f]/15">
               <details className="group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold marker:hidden">Do you take over day-to-day hotel management?<span className="text-xl text-[#a86c2c] transition-transform group-open:rotate-45">+</span></summary>
-                <p className="mt-4 max-w-3xl text-sm leading-7 text-[#18352f]/65">No. The initial offer is consultancy, implementation, and bounded review for selected workflows. Any delegated operational responsibility would require a separate, explicit agreement and the people and controls to support it.</p>
+                <p className="mt-4 max-w-3xl text-sm leading-7 text-[#18352f]/65">No. The initial offer is hospitality consulting: operational strategy, workflow optimization, implementation, and bounded review. Any delegated operational responsibility would require a separate, explicit agreement and the people and controls to support it.</p>
               </details>
               <details className="group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold marker:hidden">Will the platform replace our PMS or accounting adviser?<span className="text-xl text-[#a86c2c] transition-transform group-open:rotate-45">+</span></summary>
@@ -326,7 +327,7 @@ const ConsultancyLandingPage = () => {
         <div className="mx-auto flex max-w-7xl flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-sm font-semibold tracking-[0.08em]">SPECIAL HOSPITALITY SOLUTIONS</p>
-            <p className="mt-2 max-w-md text-xs leading-5 text-white/55">Hotel operations consultancy providing digital solutions to improve selected operating processes.</p>
+            <p className="mt-2 max-w-md text-xs leading-5 text-white/55">Hospitality consulting to improve hotel performance—from guest experience to day-to-day operations.</p>
           </div>
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-3 text-xs text-white/65">
             <a href="#services" className="hover:text-white">Services</a><a href="#process" className="hover:text-white">How it works</a><a href="#discovery" className="hover:text-white">Contact</a><Link to="/privacy" className="hover:text-white">Privacy</Link><Link to="/" className="hover:text-white">Guest experience</Link>

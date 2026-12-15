@@ -187,7 +187,7 @@ const Footer = () => {
                 to="/consultancy"
                 className="text-sm text-gray-300 hover:text-sheraton-gold transition-colors"
               >
-                Hotel operations consultancy
+                Hospitality Consulting
               </Link>
             </nav>
           </div>
