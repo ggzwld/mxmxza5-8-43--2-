@@ -204,7 +204,7 @@ const ConsultancyLandingPage = () => {
             </div>
             <div className="max-w-2xl">
               <p className="text-lg leading-8 text-[#18352f]/75">Hotel performance is shaped by both what guests experience and how the property operates every day. We look at the full picture: guest journeys such as booking, dining, and events, alongside the team workflows, service follow-through, and records that help deliver them.</p>
-              <p className="mt-5 text-base leading-7 text-[#18352f]/65">We help you identify what to improve, shape a practical operating approach, and optimize selected workflows using the platform capabilities that fit. Your hotel retains its operating decisions and professional responsibilities unless something different is explicitly agreed.</p>
+              <p className="mt-5 text-base leading-7 text-[#18352f]/65">We discover what can improve, develop a suitable strategy, and provide personalized solutions to improve operations and guest experience. You remain in charge of your operating decisions, which we can also manage for you if you choose.</p>
               <div className="mt-8 grid gap-4 border-t border-[#18352f]/15 pt-7 sm:grid-cols-3">
                 <div><p className="font-serif text-2xl">Guest experience</p><p className="mt-2 text-sm leading-6 text-[#18352f]/60">Booking, dining, events, and service touchpoints.</p></div>
                 <div><p className="font-serif text-2xl">Operations</p><p className="mt-2 text-sm leading-6 text-[#18352f]/60">The team workflows and records behind delivery.</p></div>
