@@ -1,4 +1,5 @@
 import type { RequestHandler } from "express";
+import { createHmac } from "node:crypto";
 import { z } from "zod";
 
 const inquirySchema = z.object({
@@ -43,6 +44,25 @@ export const submitConsultancyInquiry: RequestHandler = async (request, response
 
   try {
     const { supabaseUrl, serviceRoleKey } = getConfiguration();
+    const forwardedAddress = request.headers["x-vercel-forwarded-for"] || request.headers["x-nf-client-connection-ip"];
+    const clientAddress = (Array.isArray(forwardedAddress) ? forwardedAddress[0] : forwardedAddress)?.split(",")[0]?.trim() || request.ip || request.socket.remoteAddress || "unknown";
+    const rateLimitKey = createHmac("sha256", serviceRoleKey).update(clientAddress).digest("hex");
+    const rateLimitResponse = await fetch(`${supabaseUrl}/rest/v1/rpc/consume_consultancy_inquiry_rate_limit`, {
+      method: "POST",
+      headers: {
+        apikey: serviceRoleKey,
+        Authorization: `Bearer ${serviceRoleKey}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({ target_rate_limit_key: rateLimitKey }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!rateLimitResponse.ok) throw new Error("Unable to check consultancy enquiry rate limit");
+    if (!await rateLimitResponse.json()) {
+      response.setHeader("Retry-After", "3600");
+      return response.status(429).json({ error: "Too many requests. Please try again later." });
+    }
+
     const result = await fetch(`${supabaseUrl}/rest/v1/consultancy_inquiries`, {
       method: "POST",
       headers: {

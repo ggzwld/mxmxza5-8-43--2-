@@ -21,6 +21,9 @@ const invoke = async (body: unknown, origin = "https://hotel.example.test", host
   };
   const request = {
     body,
+    headers: { "x-vercel-forwarded-for": "203.0.113.5" },
+    ip: "203.0.113.5",
+    socket: { remoteAddress: "203.0.113.5" },
     get(name: string) {
       if (name.toLowerCase() === "origin") return origin;
       if (name.toLowerCase() === "host") return host;
@@ -42,8 +45,14 @@ describe("submitConsultancyInquiry", () => {
     vi.unstubAllEnvs();
   });
 
-  it("stores a valid same-origin inquiry without returning its personal data", async () => {
+  it("stores a valid same-origin inquiry after checking its shared rate limit", async () => {
     const fetchMock = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
+      if (String(input).endsWith("/rpc/consume_consultancy_inquiry_rate_limit")) {
+        expect(init?.method).toBe("POST");
+        expect(init?.headers).toMatchObject({ apikey: "service-role-key" });
+        expect(JSON.parse(String(init?.body)).target_rate_limit_key).toMatch(/^[a-f0-9]{64}$/);
+        return jsonResponse(true);
+      }
       expect(String(input)).toBe("https://supabase.example.test/rest/v1/consultancy_inquiries");
       expect(init?.method).toBe("POST");
       expect(init?.headers).toMatchObject({ Prefer: "return=minimal" });
@@ -63,6 +72,27 @@ describe("submitConsultancyInquiry", () => {
     expect(result.statusCode).toBe(201);
     expect(result.body).toEqual({ ok: true });
     expect(result.headers["Cache-Control"]).toBe("private, no-store");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("rejects submissions after the shared rate limit is reached", async () => {
+    const fetchMock = vi.fn(async () => jsonResponse(false));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const result = await invoke(validInquiry);
+
+    expect(result.statusCode).toBe(429);
+    expect(result.headers["Retry-After"]).toBe("3600");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("fails closed when the shared rate-limit check is unavailable", async () => {
+    const fetchMock = vi.fn(async () => new Response(null, { status: 503 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const result = await invoke(validInquiry);
+
+    expect(result.statusCode).toBe(503);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
