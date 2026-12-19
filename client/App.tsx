@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
 import Header from "./components/layout/Header";
@@ -59,6 +59,8 @@ import { Toaster } from "./components/ui/sonner";
 import { Toaster as ToastRenderer } from "./components/ui/toaster";
 import PlatformHotelsPage from "./pages/PlatformHotelsPage";
 import "./global.css";
+
+const ConsultancyLandingPage = lazy(() => import("./pages/ConsultancyLandingPage"));
 
 function RoleAwareHomePage() {
   const cachedIdentity = getCachedHomeIdentity();
@@ -235,6 +237,7 @@ function AppShell() {
   const isViewportAuthPage = ["/login", "/forgot-password"].includes(location.pathname);
   const legalOverlayBackground = getLegalOverlayBackground(location);
   const isLegalOverlayOpen = legalOverlayBackground !== null;
+  const isConsultancyLanding = location.pathname === "/consultancy";
 
   const savedScrollY = useRef(0);
 
@@ -250,7 +253,7 @@ function AppShell() {
 
   return (
     <div className={`bg-background flex flex-col ${isViewportAuthPage ? "h-[100dvh] overflow-hidden" : "min-h-screen"}`}>
-      <Header />
+      {!isConsultancyLanding && <Header />}
       <main className={isViewportAuthPage ? "min-h-0 flex-1 overflow-hidden" : "flex-1"}>
         <div hidden={isLegalOverlayOpen} inert={isLegalOverlayOpen} className={isViewportAuthPage ? "h-full min-h-0" : undefined}>
           <Routes location={legalOverlayBackground ?? location}>
@@ -263,6 +266,7 @@ function AppShell() {
                   : <RoleAwareHomePage />
               }
             />
+            <Route path="/consultancy" element={<Suspense fallback={<div aria-busy="true" className="min-h-screen bg-[#f7f5ef]" />}><ConsultancyLandingPage /></Suspense>} />
             <Route path="/book" element={<BookingPage />} />
             <Route path="/menu" element={<MenuPage />} />
             <Route path="/checkout/flutterwave-return" element={<FlutterwaveReturnPage />} />

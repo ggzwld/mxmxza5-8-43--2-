@@ -21,8 +21,8 @@ The strongest existing foundations are:
 
 The weakest areas are equally important to understand:
 
-- Hotel booking is currently a simulation with hard-coded room data, not a reservation engine.
-- Events are currently mostly static/local UI, not durable ticketing or attendance management.
+- Hotel booking now has persisted room/reservation data, availability checks, expiring holds, idempotent booking creation, hosted payment verification, and Books posting; it remains a limited direct-booking MVP, not a PMS or channel-connected reservation system.
+- Event booking now has persisted bookings, ticket types, capacity holds, payment attempts, ticket issuance, check-in, and limited refund/accounting recovery; it remains a narrow ticketing MVP with unresolved tax, integration, and operational gaps.
 - Accounts, quotes, vendors, and several other screens are prototypes rather than persisted systems.
 - Contracts do not yet have a legal-document lifecycle, approvals, obligations, renewal tracking, or signatures.
 - Investment, fund, cap-table, shareholder, investor-reporting, and portfolio systems are absent.
@@ -54,8 +54,8 @@ The product can support many industries, but the reusable core should be narrow 
 | Cash/room-charge orders | Partially implemented | High | Settlement workflow and staff authorization |
 | Books invoices and expenses | Strongest backend subsystem | High | Complete ledger coverage, reconciliation, permissions, reports |
 | Receipt PDF and email | Implemented through Firebase/B2/Brevo | High | Deployment discipline, retries, delivery reporting |
-| Hotel room booking | Prototype/simulation | Medium | Inventory, availability locking, pricing, cancellation, PMS/channel integration |
-| Event ticketing | Prototype/local state | Medium | Event/ticket/order schema, payment, capacity, check-in, refunds |
+| Hotel room booking | Backend-backed direct-booking MVP: persisted rooms/reservations, availability checks, expiring holds, idempotency, Flutterwave verification, and Books posting | Medium for controlled direct-booking pilots; low as a PMS replacement | End-to-end payment/concurrency tests, booking modifications and paid-stay cancellation/refunds, unit-level inventory, PMS/channel integrations, tax/offer validation |
+| Event ticketing | Persisted event/booking/ticket MVP: capacity holds, hosted-payment verification, QR ticketing, check-in, and limited refund/accounting recovery | Medium for a controlled general-admission pilot; low for advanced ticketing | Reconcile tax calculation, provider email and refund operations; broaden ticket-type, cancellation, and reporting workflows; add automated integration coverage |
 | Staff task management | Substantially reusable | High | Tenant-aware permissions, templates, escalation, offline support |
 | Field/off-grid operations | Adaptable foundation | Medium-high | Offline-first sync, mobile UX, evidence, location/device controls |
 | Procurement/vendor management | Mostly prototype | Medium | Durable entities, approvals, purchase orders, receiving |
@@ -73,8 +73,10 @@ The following repository areas are valuable assets rather than throwaway prototy
 
 - `client/pages/MenuPage.tsx` and `client/pages/MenuManagementPage.tsx`: menu discovery and management.
 - `client/components/checkout/CheckoutPage.tsx`: customer/order checkout flow.
-- `server/routes/flutterwave.ts`: hosted payment, cancellation, verification, and webhook logic.
-- `supabase/migrations/20260909060000_menu_payment_attempts.sql`: payment-attempt tracking.
+- `server/routes/flutterwave.ts`: hosted menu payment, cancellation, verification, and webhook logic.
+- `client/pages/BookingPage.tsx`, `client/components/booking/BookingCheckoutModal.tsx`, `server/routes/hotelBookings.ts`, and `supabase/migrations/20261001090000_hotel_room_bookings.sql`: hotel room listings, availability, booking holds, checkout, verification, and reservation records.
+- `client/pages/EventsPage.tsx`, `client/components/events/EventCheckoutModal.tsx`, `client/pages/SpecialEventOperationsPage.tsx`, `server/routes/specialEvents.ts`, and `supabase/migrations/20260922120000_special_event_ticketing.sql`: event plans, booking/ticket flows, payment verification, check-in, and limited recovery workflows.
+- `supabase/migrations/20260909060000_menu_payment_attempts.sql`: menu payment-attempt tracking.
 - `supabase/migrations/20260921140000_menu_books_customer_email_fix.sql`: menu-to-Books customer and invoice handling.
 - `supabase/migrations/202603_books_core.sql`: Books organizations, contacts, invoices, expenses, accounts, and journal structures.
 - `supabase/migrations/202603_books_automation.sql`: tax and journal automation.
@@ -199,27 +201,36 @@ A hotel operating system could include:
 - Staff dashboards and shift handover.
 - Channel-manager/PMS integration.
 
-### Current gap
+### Current state and remaining gap
 
-`client/pages/BookingPage.tsx` currently uses hard-coded room data, while `client/components/booking/BookingCheckoutModal.tsx` simulates processing. There is no inventory locking or reservation schema.
+The current booking path is backend-backed rather than simulated. `client/pages/BookingPage.tsx` loads tenant booking settings, published room records, and manager reservations; managers can create, edit, publish, and unpublish room listings. Availability is checked through `/api/hotel-availability`. `client/components/booking/BookingCheckoutModal.tsx` creates a persisted reservation hold and redirects to hosted Flutterwave checkout. `server/routes/hotelBookings.ts` verifies transactions on return and webhook, recovers a pending booking with a scoped access token, and posts confirmed booking accounting to Books with a retry path.
+
+Database functions provide expiring holds, idempotent requests, a room-row lock, overlapping-reservation capacity checks at hold creation and payment confirmation, stored price/tax calculations, payment-attempt records, and manual review when a successful payment cannot safely be confirmed. This is a meaningful direct-booking MVP, not a complete PMS.
+
+Remaining gaps include:
+
+- Inventory is a count of available units per room type; there are no assignable room units, room blocks, maintenance/out-of-order state, or full availability calendar.
+- Booking modification, paid-stay cancellation, no-show handling, refunds, deposits, and pre-authorizations are not established as complete workflows.
+- No PMS or channel-manager integration is shown; this cannot yet replace external inventory and distribution systems.
+- The current checkout applies a fixed Uganda VAT/local-hotel-tax calculation with external FX-rate dependencies; it is not a configurable multi-jurisdiction rate and tax engine.
+- The checkout modal sends `promoCode` at the top level, while the booking route reads `guest.promoCode`; verify and correct that request shape before treating code-based offer redemption as working end to end.
+- `server/routes/hotelBookings.spec.ts` covers a narrow booking replay/create path; it does not provide end-to-end coverage for live database concurrency, payment verification/webhooks, recovery, refunds, or accounting failure cases.
 
 ### Critical technical requirements
 
-A booking engine is a concurrency system. It must prevent two customers from buying the last room simultaneously. Required components include:
+The existing implementation addresses part of the booking concurrency problem but needs production validation and a broader operating model. Before treating this as a general reservation engine:
 
-- Room units and room types.
-- Availability derived from reservations, blocks, maintenance, and out-of-order periods.
-- Transactional hold with expiry.
-- Idempotent confirmation.
-- Rate plans, taxes, fees, occupancy, promotions, and currency.
-- Time-zone-aware check-in/check-out.
-- Cancellation and modification policy engine.
-- Payment provider integration with deposit/refund support.
-- Reconciliation and operational status.
+- Test concurrent holds against a real database and prove available inventory cannot be oversold.
+- Add unit-level inventory, out-of-order rooms, maintenance blocks, and operational room status.
+- Define and test modification, cancellation, no-show, refund, deposit, and pre-authorization rules.
+- Add rate plans and configurable jurisdiction-specific fees/taxes, with authoritative server-side quote calculations.
+- Resolve the promo-code request mismatch and test offer eligibility, redemption limits, and idempotent retries.
+- Add PMS/channel integrations, reconciliation, monitoring, and operational exception handling.
+- Expand automated tests to cover payment retries, duplicate webhooks/captures, manual review, Books posting and recovery, and tenant isolation.
 
 ### Feasibility
 
-**High as a direct-booking and operations product.** Medium when replacing a full PMS or channel manager. The best initial scope is direct booking plus menu, service requests, housekeeping tasks, and Books integration rather than trying to replace every hotel system.
+**Medium for a controlled direct-booking pilot using the current narrow room-type model; low as a replacement for a full PMS or channel manager.** The practical near-term scope is direct booking integrated with menu, service requests, task workflows, and Books—not a promise to replace the hotel's full reservation and distribution stack.
 
 ### Commercial potential
 
@@ -248,17 +259,27 @@ The product should avoid depending exclusively on a percentage of booking value;
 - Attendance analytics and post-event communications.
 - Invoicing for corporate/group bookings.
 
-### Current gap
+### Current state and remaining gap
 
-`client/pages/EventsPage.tsx` uses static event arrays and local cart state. There is no durable ticket/order schema, inventory reservation, ticket token, check-in scan, refund flow, or event organizer isolation.
+The event system is now persisted and backend-backed. `client/pages/EventsPage.tsx` loads events, event plans, bookings, tickets, invitations, and favorites from the database and event API. Authenticated users can book; managers can create events and manage plans/proposals. `server/routes/specialEvents.ts` creates bookings, prepares hosted Flutterwave checkout, verifies payment on return and webhook, and confirms free bookings through server functions. Migrations define event/ticket capacities, expiring booking holds, idempotency, ticket tokens, payment attempts, Books accounting fields, staff assignments, check-in audit records, and manual-review paths. `client/pages/SpecialEventOperationsPage.tsx` supports camera/manual check-in, staff assignment, delivery/accounting recovery, and payment-review resolution.
+
+This is materially beyond static UI, but remains a limited ticketing MVP:
+
+- The customer cart permits one event per order; it is not a multi-event basket or broad event-commerce product.
+- Although ticket-type records and capacity exist, the user-facing management flow primarily exposes the default ticket type; a complete tier/seat inventory manager is not established.
+- Check-in calls the server immediately; no offline scanning queue is present.
+- Refund recording requires the operator to complete the refund with Flutterwave first. The application records the provider reference, invalidates unscanned tickets, and posts a Books reversal; it does not initiate the provider refund. Partial refunds are not established.
+- The checkout UI displays a VAT breakdown, but the current booking RPC stores ticket subtotal as total with `tax_amount = 0`; reconcile the displayed and stored tax treatment before selling tax-inclusive ticketing or relying on its accounting.
+- Ticket email and Books posting depend on external function/service configuration and need delivery/retry verification in the target deployment.
+- No event-specific automated route/integration test suite was found in the repository. The database and frontend flows still need end-to-end coverage for capacity races, payment/webhook recovery, check-in roles, and refund/accounting states.
 
 ### Feasibility
 
-**High for general-admission events.** Medium for seated venues, festivals, complex access control, and multi-day passes. Start with general admission and QR tickets.
+**Medium for a controlled general-admission pilot after payment, tax, email, check-in, and reconciliation behavior are validated; low as a full-featured ticketing platform.** Seated venues, multi-day events, broad ticket-tier management, offline scanning, and complex access control remain separate product work.
 
 ### Reusable assets
 
-The existing cart, Flutterwave, PDF, email, QR, notification, and Books capabilities can be reused. Ticketing should share an order/payment abstraction with menu sales while keeping its own ticket and attendee domain.
+Durable event/ticket records, hosted payment verification, Books posting, QR tickets, staff permissions, and check-in audit workflows already exist. The event payment flow is a distinct domain implementation, not proof that a reusable cart/payment abstraction is shared with menu sales. Reuse the common patterns where appropriate while keeping event booking, capacity, attendees, and ticket state explicit.
 
 ## 4.3 Restaurant, catering, and commerce
 
@@ -779,7 +800,7 @@ Recommended options:
 
 ### Option A: hospitality operations
 
-Build property/branch, rooms, inventory, direct booking, guest service, housekeeping, and accounting around the existing menu.
+Harden and extend the existing hotel foundation: property/branch administration, room listings and direct booking, guest service, housekeeping/task workflows, menu commerce, and Books integration. The current booking flow is a narrow backend-backed MVP; prioritize production testing, booking lifecycle rules, and PMS/channel integrations before broadening the reservation claims.
 
 ### Option B: project and field operations
 
@@ -787,7 +808,7 @@ Build organizations, sites, contractors, tasks, evidence, reports, approvals, co
 
 ### Option C: event commerce
 
-Build durable events, tickets, payments, check-in, refunds, communications, and organizer reporting.
+Harden the existing persisted event, ticket, hosted-payment, and check-in workflows. Reconcile tax treatment, complete refund/provider handling and email delivery, expand ticket management and reporting, and add integration tests before presenting it as a complete event-commerce product.
 
 Do not build all three at the same time. Select based on access to real pilot customers and willingness to pay.
 
@@ -919,7 +940,7 @@ After real usage is stable, the same kernel can be adapted to field projects and
 
 ### Current production readiness
 
-**Medium for controlled pilots in menu commerce, workflow, and Books. Low for hotel reservations, ticketing, regulated finance, investment execution, or global enterprise use without substantial additional work.**
+**Medium for controlled pilots in menu commerce, workflow, Books, limited direct hotel booking, and basic event ticketing—subject to production validation of the specific flows. Low for replacing a full PMS/channel manager or advanced ticketing system, and low for regulated finance, investment execution, or global enterprise use without substantial additional work.**
 
 ### Most important constraint
 

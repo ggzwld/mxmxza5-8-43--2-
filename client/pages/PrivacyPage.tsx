@@ -22,7 +22,7 @@ const sections = [
 ];
 
 // Bump this whenever the policy text changes; a hotel's effective date is the later of this and its onboarding date.
-const policyRevisedOn = "2026-12-03T00:00:00Z";
+const policyRevisedOn = "2026-12-14T00:00:00Z";
 
 const PrivacyPage = ({ audience }: { audience: PrivacyAudience }) => {
   const { tenant } = useHotelTenant();
@@ -131,6 +131,7 @@ const PrivacyPage = ({ audience }: { audience: PrivacyAudience }) => {
                   : "Information is used to create and administer accounts; authenticate users; personalize the hotel experience; process bookings, orders, events, and service requests; manage communications between guests and the hotel; maintain payment, invoice, tax, and accounting records; administer loyalty or referral features; send requested service and subscription communications; prevent misuse; secure and troubleshoot the platform; and meet applicable legal or accounting obligations."}
               </p>
               <p className="leading-7 text-slate-700 dark:text-slate-300">The exact purposes for a particular record depend on the feature and the organization providing it.</p>
+              <p className="leading-7 text-slate-700 dark:text-slate-300">If you submit a discovery enquiry through the consultancy page, Special Hospitality Solutions uses the name, business contact details, property name, selected area of interest, and any context you provide to assess and respond to that enquiry. Please do not include guest information or sensitive personal, financial, or payment details.</p>
             </section>
 
             <section id="sharing" className="scroll-mt-8 space-y-3">
